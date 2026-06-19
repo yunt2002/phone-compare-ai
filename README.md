@@ -56,19 +56,16 @@ utils/storage.py       # 커스텀 폰 JSON 저장
 
 ## Streamlit Cloud 배포
 
-1. [share.streamlit.io](https://share.streamlit.io) 접속 → GitHub 로그인
-2. **Create app** → Repository: `yunt2002/phone-compare-ai`, Branch: `main`, Main file: `app.py`
-3. **Advanced settings → Secrets**에 [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example) 내용 붙여넣기 (`GEMINI_API_KEY` 수정)
-4. **Deploy** 클릭
+상세 가이드: [DEPLOY.md](DEPLOY.md)
 
-배포 URL 예시: `https://phonecompare-ai.streamlit.app` (커스텀 서브도메인 설정 가능)
+**원클릭 배포 URL:**
 
-### API로 자동 배포 (선택)
+https://share.streamlit.io/deploy?repository=yunt2002/phone-compare-ai&branch=main&mainModule=app.py&subdomain=phone-compare-ai
 
-```bash
-set STREAMLIT_API_TOKEN=your_token
-python scripts/deploy_streamlit_cloud.py
-```
+1. 위 링크 열기 → GitHub 로그인
+2. **Advanced settings → Secrets**에 `.streamlit/secrets.toml.example` 내용 + `GEMINI_API_KEY` 입력
+3. **Deploy**
 
+배포 URL: `https://phone-compare-ai.streamlit.app`
 
 API 키 없이도 폰 목록 조회, 필터링, 비교 테이블 기능은 사용할 수 있습니다. AI 리포트·챗봇·스펙 검색만 비활성화됩니다.

@@ -2,7 +2,29 @@
 
 from __future__ import annotations
 
+import os
+
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+def _apply_streamlit_secrets() -> None:
+    """Cloud Secrets → os.environ (로컬 .env와 동일 키 이름 사용)."""
+    try:
+        for key in (
+            "GEMINI_API_KEY",
+            "GEMINI_TEXT_MODEL_CHAIN",
+            "GEMINI_SEARCH_MODEL_CHAIN",
+        ):
+            if key in st.secrets and st.secrets[key]:
+                os.environ.setdefault(key, str(st.secrets[key]))
+    except (FileNotFoundError, AttributeError, RuntimeError, KeyError):
+        pass
+
+
+_apply_streamlit_secrets()
 
 from components.gemini_settings import render_gemini_settings
 from components.ai_consultant import render_ai_consultant
