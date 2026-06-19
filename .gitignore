@@ -1,0 +1,10 @@
+.env
+.env.local
+custom_phones.json
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml
+_convert_phones.py
+_debug_arr.json
+_zip_extract_temp/
+*.zip
