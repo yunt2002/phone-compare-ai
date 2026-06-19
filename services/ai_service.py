@@ -13,6 +13,7 @@ from google import genai
 from google.genai import types
 
 from models import PhoneSpec
+from utils.config import get_config_value
 from services.gemini_config import (
     get_runtime_status,
     get_search_model_chain,
@@ -35,9 +36,9 @@ def get_api_key() -> str | None:
     except Exception:
         pass
 
-    key = os.getenv("GEMINI_API_KEY")
-    if key and key.strip() and key.strip() not in ("MY_GEMINI_API_KEY", ""):
-        return key.strip()
+    key = get_config_value("GEMINI_API_KEY")
+    if key and key not in ("MY_GEMINI_API_KEY", ""):
+        return key
     return None
 
 

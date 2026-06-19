@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+from utils.config import get_config_value
+
 # 최신 → 구형 순서. 할당량/토큰 초과 시 다음 모델로 자동 전환
 DEFAULT_TEXT_MODEL_CHAIN = [
     "gemini-2.5-flash",
@@ -71,11 +73,11 @@ def _parse_chain(env_value: str | None, default: list[str]) -> list[str]:
 
 
 def get_text_model_chain() -> list[str]:
-    return _parse_chain(os.getenv("GEMINI_TEXT_MODEL_CHAIN"), DEFAULT_TEXT_MODEL_CHAIN)
+    return _parse_chain(get_config_value("GEMINI_TEXT_MODEL_CHAIN"), DEFAULT_TEXT_MODEL_CHAIN)
 
 
 def get_search_model_chain() -> list[str]:
-    return _parse_chain(os.getenv("GEMINI_SEARCH_MODEL_CHAIN"), DEFAULT_SEARCH_MODEL_CHAIN)
+    return _parse_chain(get_config_value("GEMINI_SEARCH_MODEL_CHAIN"), DEFAULT_SEARCH_MODEL_CHAIN)
 
 
 def is_fallback_error(exc: Exception) -> bool:
